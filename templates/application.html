@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>{{ app.applicant.first_name }}</h1>
+  <p>{{ app.job.title }}، {{ app.applicant.email }}، {{ app.applied_at|date:"Y/m/d" }}</p>
+  <span class="tag {{ app.status }}">{{ app.get_status_display }}</span>
+  <h2>متن درخواست</h2>{{ app.cover_letter|linebreaks }}
+  <p><a href="{% url 'cv' app.pk %}">دانلود خلص سوانح</a></p>
+  <form method="post">{% csrf_token %}
+    <button class="btn" name="status" value="Accepted">قبول</button>
+    <button class="btn alt" name="status" value="Rejected">رد</button>
+  </form>
+</section>
+{% endblock %}

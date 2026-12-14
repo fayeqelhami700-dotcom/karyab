@@ -1,0 +1,19 @@
+:root{--lapis:#1f3a93;--deep:#132257;--saffron:#f0aa24;--bg:#eef1f8;--ink:#1a2140}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px max(20px,(100% - 960px)/2);background:#fff;border-bottom:4px solid var(--saffron)}
+a{color:var(--lapis)}.brand{font-size:1.7rem;font-weight:900;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center}nav a{text-decoration:none}nav button{border:0;background:none;font:inherit;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:28px 20px 60px}
+.hero{padding:56px 24px;border-radius:24px 24px 0 0;text-align:center;color:#fff;margin-bottom:28px;border-bottom:8px solid var(--saffron);
+background:conic-gradient(from 45deg,#ffffff14 25%,transparent 0 50%,#ffffff14 0 75%,transparent 0) 0 0/44px 44px,var(--lapis)}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin:0 0 20px}
+.hero form{display:flex;gap:8px;max-width:520px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card,.panel{background:#fff;border-radius:14px;padding:22px}.card{color:inherit;text-decoration:none;border-top:5px solid var(--lapis)}
+.card:hover{border-color:var(--saffron)}.panel{margin-bottom:20px}.narrow{max-width:520px;margin-inline:auto}
+input,select,textarea{display:block;width:100%;font:inherit;padding:9px 12px;border:1px solid #c6cde3;border-radius:8px;background:#fff}
+.btn{display:inline-block;font:700 1rem Vazirmatn,Tahoma,sans-serif;background:var(--deep);color:#fff;border:0;border-radius:8px;padding:10px 24px;text-decoration:none;cursor:pointer;margin-block:6px;white-space:nowrap}
+.alt{background:#8a2c3b}:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.tag{background:#e3e8f8;border-radius:20px;padding:2px 14px;font-size:.85rem}.Accepted{background:#d5f0df}.Rejected{background:#f7dadd}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e3e8f2;color:inherit;text-decoration:none}
+.notice{background:#fff3d6;border-radius:8px;padding:10px 16px}.errorlist{color:#8a2c3b}.helptext{display:block;font-size:.8rem;color:#596080}

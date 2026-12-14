@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>سلام {{ user.first_name|default:user.username }}</h1>
+{% if user.profile.role == "employer" %}
+  <section class="panel"><h2>درخواست‌های رسیده</h2>
+  {% for a in received %}<a class="row" href="{% url 'application' a.pk %}"><span>{{ a.applicant.first_name }}، {{ a.job.title }}</span><span class="tag {{ a.status }}">{{ a.get_status_display }}</span></a>
+  {% empty %}<p>هنوز درخواستی نرسیده است.</p>{% endfor %}</section>
+  <section class="panel"><h2>آگهی‌های من</h2>
+  {% for j in jobs %}<a class="row" href="{% url 'job_detail' j.pk %}"><span>{{ j.title }}</span><span class="tag">{% if j.is_active %}فعال{% else %}بسته{% endif %}</span></a>
+  {% empty %}<p>اولین آگهی را از «آگهی جدید» بسازید.</p>{% endfor %}</section>
+{% else %}
+  <section class="panel"><h2>درخواست‌های من</h2>
+  {% for a in sent %}<a class="row" href="{% url 'job_detail' a.job.pk %}"><span>{{ a.job.title }}، {{ a.job.company }}</span><span class="tag {{ a.status }}">{{ a.get_status_display }}</span></a>
+  {% empty %}<p>هنوز درخواستی نفرستاده‌اید.</p>{% endfor %}</section>
+{% endif %}
+{% endblock %}

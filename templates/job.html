@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <span class="tag">{{ job.get_employment_type_display }}</span>{% if not job.is_active %} <span class="tag">بسته شده</span>{% endif %}
+  <h1>{{ job.title }}</h1>
+  <p>{{ job.company }}، {{ job.location }}{% if job.salary %}، معاش: {{ job.salary }}{% endif %}</p>
+  <h2>شرح وظیفه</h2>{{ job.description|linebreaks }}
+  {% if job.requirements %}<h2>شرایط</h2>{{ job.requirements|linebreaks }}{% endif %}
+  {% if owner %}
+    <a class="btn" href="{% url 'edit_job' job.pk %}">ویرایش</a>
+    <form method="post" action="{% url 'toggle_job' job.pk %}">{% csrf_token %}<button class="btn alt">{% if job.is_active %}بستن آگهی{% else %}فعال کردن{% endif %}</button></form>
+  {% elif mine %}<p class="notice">درخواست شما: {{ mine.get_status_display }}</p>
+  {% elif not user.is_authenticated %}<a class="btn" href="{% url 'login' %}?next={% url 'apply_job' job.pk %}">برای درخواست وارد شوید</a>
+  {% elif user.profile.role == "seeker" %}<a class="btn" href="{% url 'apply_job' job.pk %}">ارسال درخواست</a>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>وظیفه بعدی‌تان را پیدا کنید</h1>
+  <form><input type="search" name="q" value="{{ query }}" placeholder="عنوان، شرکت یا شهر" aria-label="جستجو"><button class="btn">جستجو</button></form>
+</section>
+<div class="grid">
+  {% for job in jobs %}
+    <a class="card" href="{% url 'job_detail' job.pk %}">
+      <span class="tag">{{ job.get_employment_type_display }}</span>
+      <h3>{{ job.title }}</h3><p>{{ job.company }}، {{ job.location }}</p>
+    </a>
+  {% empty %}<p>وظیفه‌ای پیدا نشد.</p>{% endfor %}
+</div>
+{% endblock %}

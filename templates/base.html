@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کاریاب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{% url 'home' %}">کاریاب</a>
+  <nav>
+    <a href="{% url 'home' %}">وظایف</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">داشبورد</a>
+      {% if user.profile.role == "employer" %}<a href="{% url 'create_job' %}">آگهی جدید</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>خروج</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">ورود</a><a href="{% url 'register' %}">ثبت‌نام</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
