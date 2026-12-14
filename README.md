@@ -1,7 +1,7 @@
  # کاریاب
 ## اعضای گروه
 - احمد فایق (fayeqelhami700-dotcom)
-- اسحاق (eshaqtaraki)
+- محمداسحاق (eshaqtaraki)
 - بنیامین (‌ٰ‌Benyamen)
 
 
